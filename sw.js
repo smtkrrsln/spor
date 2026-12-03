@@ -1,5 +1,5 @@
 // Uygulama dosyalarını telefonda tutar. Dosyalar değişince SURUM sayısını artır.
-const SURUM = 'spor-defteri-1';
+const SURUM = 'spor-defteri-2';
 const DOSYALAR = ["./", "./index.html", "./manifest.webmanifest", "./css/stil.css", "./js/app.js", "./js/depo.js", "./js/esitle.js", "./js/github.js", "./js/mantik.js", "./ikon/180.png", "./ikon/192.png", "./ikon/512.png"];
 
 self.addEventListener('install', e => e.waitUntil(

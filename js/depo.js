@@ -40,8 +40,10 @@ async function islem(ad, mod, is) {
 /** @returns {Promise<Set_[]>} */
 export const tumSetler = () => islem('setler', 'readonly', d => d.getAll());
 
+/** Ya hepsi yazılır ya hiçbiri. @param {Set_[]} liste */
+export const setleriYaz = liste => islem('setler', 'readwrite', d => { for (const s of liste) d.put({ ...s, bekliyor: true }); });
 /** @param {Set_} s */
-export const setYaz = s => islem('setler', 'readwrite', d => { d.put({ ...s, bekliyor: true }); });
+export const setYaz = s => setleriYaz([s]);
 
 /**
  * GitHub'dan gelenleri telefondakilerle birleştirir. Tek işlemdir, araya kayıt girip kaybolamaz.

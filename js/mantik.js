@@ -59,6 +59,23 @@ export function dogrulaSet(giris) {
   return { hata, gecerli: Object.keys(hata).length === 0, deger: { hareket, kilo, tekrar } };
 }
 
+/** @param {string} metin */
+export function dogrulaSetSayisi(metin) {
+  const t = metin.trim();
+  const sayi = /^\d{1,2}$/.test(t) ? Number(t) : NaN;
+  return sayi >= 1 && sayi <= 20 ? { sayi, hata: '' } : { sayi: 0, hata: 'Set sayısı 1 ile 20 arasında olmalı.' };
+}
+
+/**
+ * Aynı kilo ve tekrarla birden çok set. Her biri sonradan ayrı düzeltilebilir.
+ * @param {{tarih: string, tur: string, hareket: string, kilo: number, tekrar: number}} deger
+ * @param {number} sayi @param {number} simdi @param {() => string} kimlik @returns {Set_[]}
+ */
+export const setleriOlustur = (deger, sayi, simdi, kimlik) => Array.from({ length: sayi }, (_, i) => ({
+  id: kimlik(), tarih: deger.tarih, tur: deger.tur, hareket: deger.hareket, kilo: deger.kilo, tekrar: deger.tekrar,
+  olusturma: simdi + i, guncelleme: simdi + i, silindi: false,
+}));
+
 /** @param {Set_[]} setler @param {string} tur */
 export function hareketListesi(setler, tur) {
   /** @type {Map<string, string>} */

@@ -14,7 +14,8 @@ label{display:block;font-size:14px;color:var(--soluk);margin:14px 0 4px}
 input{width:100%;min-height:48px;padding:10px 12px;font:inherit;color:inherit;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:10px}
 input[aria-invalid=true]{border-color:var(--tehlike)}
 .sayi{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;min-height:64px}
-.ikili{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ikili,.uclu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.uclu{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 button{font:inherit;color:inherit;min-height:44px;padding:8px 14px;background:var(--yuzey);border:1px solid var(--cizgi);border-radius:10px;touch-action:manipulation;cursor:pointer}
 button:disabled{opacity:.5}
 :focus-visible{outline:3px solid var(--vurgu);outline-offset:2px}

@@ -2,7 +2,7 @@
 import * as depo from './depo.js';
 import { githubOlustur, repoDuzelt } from './github.js';
 import { esitleyiciOlustur } from './esitle.js';
-import { TURLER, dogrulaSet, gecenSefer, gunOzeti, hareketAnahtari, hareketListesi, varsayilanTur, yerelTarih } from './mantik.js';
+import { TURLER, dogrulaSet, dogrulaSetSayisi, gecenSefer, gunOzeti, hareketAnahtari, hareketListesi, setleriOlustur, varsayilanTur, yerelTarih } from './mantik.js';
 
 /** @typedef {import('./mantik.js').Set_} Set_ */
 
@@ -62,6 +62,7 @@ function ciz() { cizBugun(); cizTakvim(); cizDurum(); }
 // ---- Bugün ----
 function kutulariBosalt() {
   for (const k of ['hareket', 'kilo', 'tekrar']) $(k).value = '';
+  $('set').value = '1';
   hatalar({});
 }
 
@@ -108,7 +109,7 @@ function doldur() {
 
 /** @param {{[k: string]: string | undefined}} h */
 function hatalar(h) {
-  for (const k of ['hareket', 'kilo', 'tekrar']) {
+  for (const k of ['hareket', 'kilo', 'set', 'tekrar']) {
     $('hata-' + k).textContent = h[k] ?? '';
     $(k).setAttribute('aria-invalid', String(Boolean(h[k])));
   }
@@ -121,15 +122,16 @@ $('form').onsubmit = async (/** @type {Event} */ e) => {
   e.preventDefault();
   if (kaydediliyor) return;
   const d = dogrulaSet({ hareket: $('hareket').value, kilo: $('kilo').value, tekrar: $('tekrar').value });
-  hatalar(d.hata);
-  if (!d.gecerli) return;
+  const adet = dogrulaSetSayisi($('set').value);
+  hatalar({ ...d.hata, set: adet.hata });
+  if (!d.gecerli || adet.hata) return;
   const anahtar = hareketAnahtari(d.deger.hareket);
   d.deger.hareket = hareketListesi(setler, tur).find(h => hareketAnahtari(h) === anahtar) ?? d.deger.hareket;
   kaydediliyor = true;
   try {
-    const simdi = Date.now();
-    await depo.setYaz({ id: kimlik(), tarih: gun, tur, ...d.deger, olusturma: simdi, guncelleme: simdi, silindi: false });
-    mesaj('Set telefona kaydedildi');
+    await depo.setleriYaz(setleriOlustur({ tarih: gun, tur, ...d.deger }, adet.sayi, Date.now(), kimlik));
+    $('set').value = '1';
+    mesaj(`${adet.sayi} set telefona kaydedildi`);
     planla();
     await yenile();
   } catch {
