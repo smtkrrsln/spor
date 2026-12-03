@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131512" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Spor">
+<title>Spor Defteri</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./ikon/192.png">
+<link rel="apple-touch-icon" href="./ikon/180.png">
+<link rel="stylesheet" href="./css/stil.css">
+</head>
+<body>
+<main>
+  <section id="bugun" aria-labelledby="bugun-baslik">
+    <header><h1 id="bugun-baslik">Bugün</h1><p id="bugun-tarih" class="soluk"></p></header>
+    <div id="gecmis-uyari" class="bilgi" hidden><span id="gecmis-yazi"></span><button type="button" id="bugune-don">Bugüne dön</button></div>
+    <p id="sira" class="soluk"></p>
+    <div id="turler" class="secenekler" role="group" aria-label="Antrenman"></div>
+    <form id="form" novalidate autocomplete="off">
+      <label for="hareket">Hareket</label>
+      <input id="hareket" type="text" maxlength="80" placeholder="Seç veya yaz" autocapitalize="sentences" enterkeyhint="done" aria-describedby="hata-hareket">
+      <p id="hata-hareket" class="hata" role="alert"></p>
+      <div id="hareketler" class="secenekler" role="group" aria-label="Hareketlerin"></div>
+      <p id="gecen" class="soluk"></p>
+      <div class="ikili">
+        <div><label for="kilo">Kilo (kg)</label><input id="kilo" class="sayi" type="text" inputmode="decimal" aria-describedby="hata-kilo"><p id="hata-kilo" class="hata" role="alert"></p></div>
+        <div><label for="tekrar">Tekrar</label><input id="tekrar" class="sayi" type="text" inputmode="numeric" aria-describedby="hata-tekrar"><p id="hata-tekrar" class="hata" role="alert"></p></div>
+      </div>
+      <button type="submit" class="ana">Seti kaydet</button>
+    </form>
+    <div id="bugun-ozet"></div>
+  </section>
+
+  <section id="takvim" aria-labelledby="ay-baslik" hidden>
+    <header class="ay"><button type="button" id="ay-geri" aria-label="Önceki ay">‹</button><h1 id="ay-baslik" aria-live="polite"></h1><button type="button" id="ay-ileri" aria-label="Sonraki ay">›</button></header>
+    <div id="izgara"></div>
+    <div id="gun-ozet" aria-live="polite"></div>
+  </section>
+
+  <section id="ayarlar" aria-labelledby="ayar-baslik" hidden>
+    <header><h1 id="ayar-baslik">Ayarlar</h1></header>
+    <div class="kutu"><p id="durum" role="status"></p><p id="son" class="soluk"></p></div>
+    <form id="ayar-form" novalidate autocomplete="off">
+      <label for="repo">Kayıt reposu</label>
+      <input id="repo" type="text" placeholder="kullanici/spor-verileri" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="hata-repo">
+      <p id="hata-repo" class="hata" role="alert"></p>
+      <label for="token">Token</label>
+      <input id="token" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" aria-describedby="hata-token">
+      <p id="hata-token" class="hata" role="alert"></p>
+      <button type="submit" class="ana">Bağlan</button>
+    </form>
+    <div class="dugmeler">
+      <button type="button" id="simdi">Şimdi kaydet</button>
+      <button type="button" id="geri-yukle">GitHub'dan geri yükle</button>
+      <button type="button" id="token-sil" class="tehlike">Token'ı telefondan sil</button>
+    </div>
+  </section>
+</main>
+
+<nav aria-label="Ekranlar">
+  <button type="button" data-ekran="bugun">Bugün</button>
+  <button type="button" data-ekran="takvim">Takvim</button>
+  <button type="button" data-ekran="ayarlar">Ayarlar</button>
+</nav>
+
+<dialog id="duzenle" aria-labelledby="duzenle-baslik">
+  <form id="duzenle-form" novalidate autocomplete="off">
+    <h2 id="duzenle-baslik">Seti düzelt</h2>
+    <label for="d-hareket">Hareket</label>
+    <input id="d-hareket" type="text" maxlength="80">
+    <div class="ikili">
+      <div><label for="d-kilo">Kilo (kg)</label><input id="d-kilo" class="sayi" type="text" inputmode="decimal"></div>
+      <div><label for="d-tekrar">Tekrar</label><input id="d-tekrar" class="sayi" type="text" inputmode="numeric"></div>
+    </div>
+    <p id="d-hata" class="hata" role="alert"></p>
+    <button type="submit" class="ana">Değişikliği kaydet</button>
+    <div class="dugmeler"><button type="button" id="d-vazgec">Vazgeç</button><button type="button" id="d-sil" class="tehlike">Seti sil</button></div>
+  </form>
+</dialog>
+<p id="mesaj" role="status"></p>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
